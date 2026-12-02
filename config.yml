@@ -13,8 +13,10 @@ ort:
     #
     # GradleInspector and Composer (with a composer.phar in the repository)
     # also run code from the repository. They stay on, because many
-    # repositories use them. Before prod the worker Pods run without
-    # credentials (ort-runner#23) and with kernel isolation (ort-runner#22).
+    # repositories use them. The worker Pods run without credentials, behind
+    # a NetworkPolicy and with a read-only root filesystem. The cluster has
+    # no user namespaces or sandbox runtime; that risk is accepted
+    # (ort-runner#11, ort-runner#20).
     enabledPackageManagers:
       - Bower
       - Bun
