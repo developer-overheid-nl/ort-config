@@ -40,11 +40,14 @@ fun RuleSet.missingReadmeFileRule() = projectSourceRule("MISSING_README_FILE") {
 }
 
 fun RuleSet.missingLicenseFileRule() = projectSourceRule("MISSING_LICENSE_FILE") {
+    // Accept LICENSE, LICENCE or COPYING, with or without .md or .txt, ignoring case.
+    val filePattern = "{file:(?i:(?:licen[cs]e|copying)(?:\\.(?:md|txt))?)}"
+
     require {
-        -projectSourceHasFile("LICENSE")
+        -projectSourceHasFile(filePattern)
     }
 
-    error("The project's code repository does not contain the file 'LICENSE'.")
+    error("The project's code repository does not contain a license file such as 'LICENSE' or 'LICENSE.md'.")
 }
 
 fun RuleSet.missingPubliccodeFileRule() = projectSourceRule("MISSING_PUBLICCODE_FILE") {

@@ -28,17 +28,18 @@ aan omdat veel repositories ze gebruiken.
 | --- | --- |
 | Bekende kwetsbaarheid in een dependency | WARNING |
 | `README.md` aanwezig | ERROR |
-| `LICENSE` aanwezig | ERROR |
+| Licentiebestand aanwezig (`LICENSE`, `LICENSE.md`, …) | ERROR |
 | `publiccode.yml` of `publiccode.yaml` aanwezig | ERROR |
 | `CONTRIBUTING.md` aanwezig | ERROR |
 | `SECURITY.md` aanwezig | ERROR |
 | `CODE_OF_CONDUCT.md` aanwezig | WARNING |
 | `CHANGELOG` of `CHANGELOG.md` aanwezig | WARNING |
 
-`README.md`, `LICENSE`, `publiccode.yml` en `CONTRIBUTING.md` worden in de root
-verwacht. `SECURITY.md`, `CODE_OF_CONDUCT.md` en `CHANGELOG` mogen ook onder
+`README.md`, het licentiebestand, `publiccode.yml` en `CONTRIBUTING.md` worden in
+de root verwacht. `SECURITY.md`, `CODE_OF_CONDUCT.md` en `CHANGELOG` mogen ook onder
 `.github/` of `docs/` staan. De changelognaam is hoofdletterongevoelig en mag de
-extensie `.md` hebben.
+extensie `.md` hebben. Als licentiebestand telt `LICENSE`, `LICENCE` of `COPYING`,
+hoofdletterongevoelig en zonder extensie of met `.md` of `.txt`.
 
 De kwetsbaarheidsregel gebruikt Advisor-resultaten van OSV. Details zoals advisory-ID,
 score en opgeloste versies staan in `advisor-result.yml` en worden door de runner ook
